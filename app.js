@@ -347,9 +347,10 @@ function renderCatalog() {
         return;
     }
 
-    filteredGames.forEach(game => {
+    filteredGames.forEach((game, index) => {
         const card = document.createElement("article");
         card.className = "game-card";
+        card.style.animationDelay = `${index * 0.05}s`;
         card.setAttribute("onclick", `openGameDetails(${game.id})`);
 
         // Platform SVG build
@@ -493,6 +494,15 @@ function renderCart() {
     cartTotal.innerText = `$${totalValue.toFixed(2)}`;
 }
 
+// Helper for badge bump animation
+function triggerBadgeBump() {
+    if (cartCount) {
+        cartCount.classList.remove("bump");
+        void cartCount.offsetWidth; // Trigger reflow to restart animation
+        cartCount.classList.add("bump");
+    }
+}
+
 // Add Item
 function addToCart(gameId) {
     const existing = cart.find(item => item.gameId === gameId);
@@ -503,6 +513,7 @@ function addToCart(gameId) {
     }
 
     renderCart();
+    triggerBadgeBump();
     const game = games.find(g => g.id === gameId);
     showToast(`Added "${game.title}" to cart!`);
 }
@@ -518,12 +529,14 @@ function updateCartQty(gameId, change) {
     }
 
     renderCart();
+    triggerBadgeBump();
 }
 
 // Remove Item
 function removeFromCart(gameId) {
     cart = cart.filter(item => item.gameId !== gameId);
     renderCart();
+    triggerBadgeBump();
 }
 
 // Details Modal opening/closing
