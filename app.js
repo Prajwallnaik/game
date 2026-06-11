@@ -215,6 +215,24 @@ const games = [
             ram: "16 GB RAM",
             gpu: "NVIDIA RTX 3050 / AMD RX 6500 XT"
         }
+    },
+    {
+        id: 13,
+        title: "God of War",
+        genre: "action",
+        price: 49.99,
+        rating: 4.9,
+        image: "assets/images/god_of_war.png",
+        developer: "Santa Monica Studio",
+        releaseDate: "January 14, 2022",
+        platforms: ["windows", "playstation"],
+        description: "Enter the Norse realm. Kratos, having left his vengeance against the Gods of Olympus behind him, now lives as a man in the realm of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive... and teach his son to do the same.",
+        requirements: {
+            os: "Windows 10 (64-bit)",
+            cpu: "Intel Core i5-2500k / AMD Ryzen 3 1200",
+            ram: "8 GB RAM",
+            gpu: "NVIDIA GTX 960 / AMD R9 290X"
+        }
     }
 ];
 
