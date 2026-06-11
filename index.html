@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore and buy the latest video games in our premium digital games store. Fast delivery, epic titles, and amazing discounts.">
+    <title>NEXUS // Digital Games Store</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="navbar" id="main-nav">
+            <div class="logo-container" id="logo-button" onclick="resetFilters()">
+                <div class="logo-icon">N</div>
+                <h1 class="logo-text">NE<span>XUS</span></h1>
+            </div>
+
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search titles, genres..." aria-label="Search games">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+            </div>
+
+            <div class="nav-actions">
+                <button class="cart-toggle-btn" id="cart-btn" aria-label="Open shopping cart" onclick="toggleCart(true)">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Wrapper with Sidebar and Main Feed -->
+        <div class="main-wrapper">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar" id="sidebar-nav">
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Discover</h2>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item active" id="filter-all-li">
+                            <button onclick="setGenreFilter('all', this)" id="btn-filter-all">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                </svg>
+                                Storefront
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Genres</h2>
+                    <ul class="sidebar-menu" id="genres-list">
+                        <li class="sidebar-item">
+                            <button onclick="setGenreFilter('action', this)" id="btn-filter-action">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                                </svg>
+                                Action
+                            </button>
+                        </li>
+                        <li class="sidebar-item">
+                            <button onclick="setGenreFilter('rpg', this)" id="btn-filter-rpg">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 22h20L12 2z"/>
+                                </svg>
+                                RPG
+                            </button>
+                        </li>
+                        <li class="sidebar-item">
+                            <button onclick="setGenreFilter('indie', this)" id="btn-filter-indie">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.56 10.48 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                                </svg>
+                                Indie
+                            </button>
+                        </li>
+                        <li class="sidebar-item">
+                            <button onclick="setGenreFilter('racing', this)" id="btn-filter-racing">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 18H11v-6h2v6zm0-8H11V7h2v5z"/>
+                                </svg>
+                                Racing
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Feed -->
+            <main class="content-area">
+                <!-- Featured Game Hero Banner -->
+                <section class="featured-hero" id="featured-showcase" onclick="openGameDetails(1)">
+                    <div class="featured-img-container">
+                        <img src="assets/images/cyberpunk.png" alt="Neon City 2099 cover art" class="featured-img">
+                    </div>
+                    <div class="featured-overlay"></div>
+                    <div class="featured-content">
+                        <span class="badge-featured">Featured Game</span>
+                        <h2 class="featured-title">Neon City 2099</h2>
+                        <p class="featured-desc">Step into the cyber-enhanced shoes of a rogue merc in the glowing streets of Neon City. Rewrite your future in a world ruled by corporate tech giants.</p>
+                        <div class="featured-actions">
+                            <button class="btn-primary" id="btn-buy-hero" onclick="event.stopPropagation(); addToCart(1)">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4l-3.87 7H8.53L4.27 2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42l1.68-3z"/>
+                                </svg>
+                                Add to Cart - $59.99
+                            </button>
+                            <button class="btn-secondary" id="btn-more-info">More Info</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Explore Section -->
+                <section id="explore-section">
+                    <div class="section-header">
+                        <h2 class="section-title" id="catalog-title">Explore Games</h2>
+                    </div>
+
+                    <!-- Catalog Grid -->
+                    <div class="games-grid" id="games-grid">
+                        <!-- Dynamic Cards generated via JS -->
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Sliding Cart Drawer (Sidebar overlay) -->
+        <div class="cart-drawer-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+        <div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+            <div class="cart-header">
+                <h2 class="cart-header-title">Your Cart</h2>
+                <button class="cart-close-btn" aria-label="Close cart" onclick="toggleCart(false)">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items-list" id="cart-items-list">
+                <!-- Dynamically populated or empty cart illustration -->
+            </div>
+
+            <!-- Cart Subtotal / Purchase Drawer footer -->
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Estimated Tax (8%)</span>
+                    <span id="cart-tax">$0.00</span>
+                </div>
+                <div class="cart-summary-row total">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="btn-checkout" id="checkout-button" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Game Details Modal Overlay -->
+        <div class="modal-overlay" id="details-modal-overlay" onclick="closeGameDetails()">
+            <div class="modal-container" id="details-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true">
+                <button class="modal-close-btn" aria-label="Close details dialog" onclick="closeGameDetails()">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+
+                <div class="modal-hero">
+                    <img src="" alt="Game header graphic" id="modal-banner-img" class="modal-hero-img">
+                    <div class="modal-hero-overlay"></div>
+                    <div class="modal-header-content">
+                        <span class="modal-genre-tag" id="modal-genre">ACTION</span>
+                        <h2 class="modal-title" id="modal-title">Game Title Here</h2>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-left-column">
+                        <div>
+                            <h3 class="modal-section-title">About the Game</h3>
+                            <p class="modal-description" id="modal-description">Description paragraph here detailing what the game is about, its gameplay, features, and narrative elements.</p>
+                        </div>
+                        <div>
+                            <h3 class="modal-section-title">System Requirements</h3>
+                            <div class="sys-req-grid">
+                                <div class="sys-req-item">
+                                    <div class="sys-req-label">OS</div>
+                                    <div class="sys-req-val" id="req-os">Windows 10/11 (64-bit)</div>
+                                </div>
+                                <div class="sys-req-item">
+                                    <div class="sys-req-label">Processor</div>
+                                    <div class="sys-req-val" id="req-cpu">Intel Core i7 / AMD Ryzen 5</div>
+                                </div>
+                                <div class="sys-req-item">
+                                    <div class="sys-req-label">Memory</div>
+                                    <div class="sys-req-val" id="req-ram">16 GB RAM</div>
+                                </div>
+                                <div class="sys-req-item">
+                                    <div class="sys-req-label">Graphics</div>
+                                    <div class="sys-req-val" id="req-gpu">NVIDIA RTX 3060 / AMD RX 6600</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-right-column">
+                        <div class="purchase-box">
+                            <div class="purchase-price-row">
+                                <span class="purchase-price-label">Price</span>
+                                <span class="purchase-price" id="modal-price">$59.99</span>
+                            </div>
+                            <button class="btn-primary" id="modal-buy-btn" onclick="addModalItemToCart()">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4l-3.87 7H8.53L4.27 2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42l1.68-3z"/>
+                                </svg>
+                                Buy Now
+                            </button>
+
+                            <ul class="game-meta-list">
+                                <li class="game-meta-row">
+                                    <span class="game-meta-label">Developer</span>
+                                    <span class="game-meta-val" id="modal-dev">Nexus Games</span>
+                                </li>
+                                <li class="game-meta-row">
+                                    <span class="game-meta-label">Release Date</span>
+                                    <span class="game-meta-val" id="modal-release">Oct 12, 2026</span>
+                                </li>
+                                <li class="game-meta-row">
+                                    <span class="game-meta-label">Platforms</span>
+                                    <div class="platforms-container" id="modal-platforms">
+                                        <!-- SVG icons for platform -->
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification Pop-up -->
+        <div class="toast-notification" id="toast">
+            <div class="toast-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                </svg>
+            </div>
+            <span id="toast-message">Game added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
