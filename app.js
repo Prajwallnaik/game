@@ -233,6 +233,24 @@ const games = [
             ram: "8 GB RAM",
             gpu: "NVIDIA GTX 960 / AMD R9 290X"
         }
+    },
+    {
+        id: 14,
+        title: "Grand Theft Auto VI",
+        genre: "action",
+        price: 69.99,
+        rating: 5.0,
+        image: "assets/images/gta_vi.png",
+        developer: "Rockstar Games",
+        releaseDate: "Fall 2025",
+        platforms: ["windows", "playstation", "xbox"],
+        description: "Grand Theft Auto VI heads to the state of Leonida, home to the neon-soaked streets of Vice City and beyond in the biggest, most immersive evolution of the Grand Theft Auto series yet. Experience the story of Lucia and Jason in a breathtakingly detailed open world.",
+        requirements: {
+            os: "Windows 10/11 (64-bit)",
+            cpu: "Intel Core i7-12700K / AMD Ryzen 7 5800X",
+            ram: "16 GB RAM",
+            gpu: "NVIDIA RTX 3080 / AMD RX 6800 XT"
+        }
     }
 ];
 
@@ -299,7 +317,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (featuredMoreInfoBtn) {
         featuredMoreInfoBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openGameDetails(1);
+            openGameDetails(14);
         });
     }
 });
