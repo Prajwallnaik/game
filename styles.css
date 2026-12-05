@@ -487,6 +487,7 @@ body {
     flex-direction: column;
     transition: var(--transition-smooth);
     position: relative;
+    animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .game-card::after {
@@ -1163,6 +1164,42 @@ body {
     }
 }
 
+@keyframes badgeBump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastEntrance {
+    0% {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+    60% {
+        transform: translateX(-50%) translateY(-15px);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.cart-badge.bump {
+    animation: badgeBump 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
 /* Notification Popups */
 .toast-notification {
     position: fixed;
@@ -1177,16 +1214,16 @@ body {
     font-weight: 600;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--shadow-neon);
     z-index: 400;
-    transition: transform var(--transition-smooth), opacity var(--transition-smooth);
     opacity: 0;
     display: flex;
     align-items: center;
     gap: 10px;
+    pointer-events: none;
 }
 
 .toast-notification.active {
-    transform: translateX(-50%) translateY(0);
     opacity: 1;
+    animation: toastEntrance 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 .toast-icon {
